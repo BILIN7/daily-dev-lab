@@ -11,6 +11,7 @@ import { Day09Tool } from '../projects/day-09/Day09Tool';
 import { Day10Tool } from '../projects/day-10/Day10Tool';
 import { Day11Tool } from '../projects/day-11/Day11Tool';
 import { Day12Tool } from '../projects/day-12/Day12Tool';
+import { Day13Tool } from '../projects/day-13/Day13Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -296,5 +297,35 @@ const bytes = new Uint8Array(16);
 window.crypto.getRandomValues(bytes);
 bytes[6] = (bytes[6] & 0x0f) | 0x40; // Version 4
 bytes[8] = (bytes[8] & 0x3f) | 0x80; // Variant 10xx`,
+  },
+  {
+    day: 13,
+    id: 'day-13-bfs-dijkstra-pathfinding-visualizer',
+    title: 'BFS & Dijkstra Pathfinding Visualizer',
+    tagline: 'Interactive 2D obstacle grid with live wavefront expansion and shortest path backtracking',
+    category: 'Algorithm Visualizer',
+    date: 'Day 13',
+    difficulty: 'Advanced',
+    tags: ['Graph', 'BFS', 'Dijkstra', 'Pathfinding', 'Grid', 'Algorithms'],
+    complexity: {
+      time: 'O(V + E) = O(R * C)',
+      space: 'O(V) queue and parent map',
+    },
+    keyTakeaway: 'Breadth-First Search (BFS) is mathematically guaranteed to find the shortest path on unweighted graphs because it explores all nodes level-by-level.',
+    description: 'An interactive 2D graph pathfinding laboratory. Draw walls, generate random obstacle mazes, and watch BFS explore the frontier with live backtracking.',
+    component: Day13Tool,
+    codeSnippet: `// BFS Pathfinding Queue Loop
+while (queue.length > 0) {
+  const [currR, currC] = queue.shift()!;
+  if (currR === targetR && currC === targetC) break;
+  for (const [dr, dc] of directions) {
+    const nr = currR + dr, nc = currC + dc;
+    if (isValid(nr, nc) && !visited.has(\`\${nr},\${nc}\`)) {
+      visited.add(\`\${nr},\${nc}\`);
+      parentMap.set(\`\${nr},\${nc}\`, \`\${currR},\${currC}\`);
+      queue.push([nr, nc]);
+    }
+  }
+}`,
   },
 ];
