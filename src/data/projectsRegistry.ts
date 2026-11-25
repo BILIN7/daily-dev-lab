@@ -12,6 +12,7 @@ import { Day10Tool } from '../projects/day-10/Day10Tool';
 import { Day11Tool } from '../projects/day-11/Day11Tool';
 import { Day12Tool } from '../projects/day-12/Day12Tool';
 import { Day13Tool } from '../projects/day-13/Day13Tool';
+import { Day14Tool } from '../projects/day-14/Day14Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -327,5 +328,32 @@ while (queue.length > 0) {
     }
   }
 }`,
+  },
+  {
+    day: 14,
+    id: 'day-14-pomodoro-focus-engine-web-audio-chimes',
+    title: 'Pomodoro Focus Engine & Web Audio Chimes',
+    tagline: 'Deep work interval timer with circular SVG progress ring and synthesized audio chimes',
+    category: 'Utility',
+    date: 'Day 14',
+    difficulty: 'Beginner',
+    tags: ['Pomodoro', 'WebAudio', 'Timers', 'StateManagement', 'Productivity', 'SVG'],
+    complexity: {
+      time: 'O(1) interval tick',
+      space: 'O(1) timer state',
+    },
+    keyTakeaway: 'The Web Audio API allows generating rich harmonic chord alerts with zero external asset latency via OscillatorNode and GainNode exponential ramps.',
+    description: 'An interactive productivity focus engine featuring 25/5/15 minute modes, animated circular SVG stroke dashoffset progress, session tallies, and pure synthesized chimes.',
+    component: Day14Tool,
+    codeSnippet: `// Web Audio API Synthesized Harmonic Chime
+const ctx = new AudioContext();
+[523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.6 + idx * 0.08);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(ctx.currentTime + idx * 0.08);
+});`,
   },
 ];
