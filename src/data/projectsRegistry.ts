@@ -13,6 +13,7 @@ import { Day11Tool } from '../projects/day-11/Day11Tool';
 import { Day12Tool } from '../projects/day-12/Day12Tool';
 import { Day13Tool } from '../projects/day-13/Day13Tool';
 import { Day14Tool } from '../projects/day-14/Day14Tool';
+import { Day15Tool } from '../projects/day-15/Day15Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -355,5 +356,32 @@ const ctx = new AudioContext();
   osc.connect(gain).connect(ctx.destination);
   osc.start(ctx.currentTime + idx * 0.08);
 });`,
+  },
+  {
+    day: 15,
+    id: 'day-15-json-to-typescript-transpiler',
+    title: 'JSON to TypeScript Transpiler',
+    tagline: 'Recursive AST type inference converting nested JSON payloads into TypeScript interfaces',
+    category: 'Web API & Parsers',
+    date: 'Day 15',
+    difficulty: 'Intermediate',
+    tags: ['TypeScript', 'JSON', 'AST', 'Transpiler', 'DevTools', 'Recursion'],
+    complexity: {
+      time: 'O(N) JSON nodes',
+      space: 'O(D) recursion depth + interfaces map',
+    },
+    keyTakeaway: 'Recursive structural type inference handles nested objects, mixed-type array unions, and identifier sanitization in a single pass.',
+    description: 'Paste any raw JSON payload to instantaneously infer nested TypeScript interfaces or type aliases with export, readonly, and .ts file download support.',
+    component: Day15Tool,
+    codeSnippet: `// Recursive Type Inference
+function resolveType(val: unknown, name: string): string {
+  if (val === null) return 'null';
+  if (Array.isArray(val)) {
+    const types = Array.from(new Set(val.map(v => resolveType(v, singularize(name)))));
+    return types.length === 1 ? \`\${types[0]}[]\` : \`(\${types.join(' | ')})[]\`;
+  }
+  if (typeof val === 'object') return buildInterface(val, name);
+  return typeof val;
+}`,
   },
 ];
