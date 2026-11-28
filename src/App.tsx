@@ -21,6 +21,7 @@ const CATEGORIES: ('All' | Category)[] = [
   'Security & Auth',
   'CSS & UI Studio',
   'Web API & Parsers',
+  'Mini Game',
 ];
 
 export function App() {

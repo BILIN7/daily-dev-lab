@@ -14,6 +14,7 @@ import { Day12Tool } from '../projects/day-12/Day12Tool';
 import { Day13Tool } from '../projects/day-13/Day13Tool';
 import { Day14Tool } from '../projects/day-14/Day14Tool';
 import { Day15Tool } from '../projects/day-15/Day15Tool';
+import { Day16Tool } from '../projects/day-16/Day16Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -383,5 +384,29 @@ function resolveType(val: unknown, name: string): string {
   if (typeof val === 'object') return buildInterface(val, name);
   return typeof val;
 }`,
+  },
+  {
+    day: 16,
+    id: 'day-16-web-audio-synthesizer-sequencer',
+    title: 'Web Audio Synthesizer & Sequencer',
+    tagline: 'Interactive polyphonic keyboard and 8-step tone matrix powered by Web Audio API',
+    category: 'Mini Game',
+    date: 'Day 16',
+    difficulty: 'Intermediate',
+    tags: ['WebAudio', 'Synthesizer', 'Oscillator', 'Music', 'Sequencer'],
+    complexity: {
+      time: 'O(R) per sequencer beat',
+      space: 'O(R * S) matrix grid',
+    },
+    keyTakeaway: 'Combining OscillatorNode waveforms with GainNode attack/decay ramps prevents audio clicking and creates smooth musical synthesis directly in the browser.',
+    description: 'Play a full C4–C5 octave via mouse or keyboard (A–K), switch oscillator waveforms (sine, triangle, sawtooth, square), and program an 8-step BPM-controlled tone matrix.',
+    component: Day16Tool,
+    codeSnippet: `// Web Audio Polyphonic Envelope
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = waveform;
+osc.frequency.setValueAtTime(freq, ctx.currentTime);
+gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + 0.02);
+gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);`,
   },
 ];
