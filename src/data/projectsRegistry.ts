@@ -15,6 +15,7 @@ import { Day13Tool } from '../projects/day-13/Day13Tool';
 import { Day14Tool } from '../projects/day-14/Day14Tool';
 import { Day15Tool } from '../projects/day-15/Day15Tool';
 import { Day16Tool } from '../projects/day-16/Day16Tool';
+import { Day17Tool } from '../projects/day-17/Day17Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -408,5 +409,31 @@ osc.type = waveform;
 osc.frequency.setValueAtTime(freq, ctx.currentTime);
 gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + 0.02);
 gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);`,
+  },
+  {
+    day: 17,
+    id: 'day-17-sha-256-hmac-checksum-studio',
+    title: 'SHA-256 & HMAC Checksum Studio',
+    tagline: 'Client-side SubtleCrypto hash calculator, HMAC signer, and file integrity verifier',
+    category: 'Security & Auth',
+    date: 'Day 17',
+    difficulty: 'Intermediate',
+    tags: ['SHA256', 'HMAC', 'SubtleCrypto', 'Cryptography', 'Integrity'],
+    complexity: {
+      time: 'O(N) byte stream',
+      space: 'O(1) fixed digest output',
+    },
+    keyTakeaway: 'window.crypto.subtle executes hardware-accelerated SHA and HMAC operations asynchronously in native browser C++/Rust bindings without exposing secrets.',
+    description: 'Hash plaintext or local files locally using SHA-256, SHA-384, SHA-512, or HMAC secret keys with Hex/Base64 formatting and instant checksum comparison.',
+    component: Day17Tool,
+    codeSnippet: `// Web Crypto Subtle HMAC Signing
+const cryptoKey = await window.crypto.subtle.importKey(
+  'raw',
+  new TextEncoder().encode(secret),
+  { name: 'HMAC', hash: 'SHA-256' },
+  false,
+  ['sign']
+);
+const signature = await window.crypto.subtle.sign('HMAC', cryptoKey, dataBuffer);`,
   },
 ];
