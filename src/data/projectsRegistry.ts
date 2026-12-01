@@ -16,6 +16,7 @@ import { Day14Tool } from '../projects/day-14/Day14Tool';
 import { Day15Tool } from '../projects/day-15/Day15Tool';
 import { Day16Tool } from '../projects/day-16/Day16Tool';
 import { Day17Tool } from '../projects/day-17/Day17Tool';
+import { Day18Tool } from '../projects/day-18/Day18Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -435,5 +436,29 @@ const cryptoKey = await window.crypto.subtle.importKey(
   ['sign']
 );
 const signature = await window.crypto.subtle.sign('HMAC', cryptoKey, dataBuffer);`,
+  },
+  {
+    day: 18,
+    id: 'day-18-css-keyframe-animation-playground',
+    title: 'CSS Keyframe Animation Playground',
+    tagline: 'Interactive @keyframes motion studio with cubic-bezier easing and instant CSS export',
+    category: 'CSS & UI Studio',
+    date: 'Day 18',
+    difficulty: 'Beginner',
+    tags: ['CSS', 'Keyframes', 'Animation', 'CubicBezier', 'Motion', 'UI'],
+    complexity: {
+      time: 'O(1) compositor frame',
+      space: 'O(1) GPU layer',
+    },
+    keyTakeaway: 'Animating GPU-composited properties like transform and opacity avoids layout thrashing and keeps animations locked at 60+ FPS.',
+    description: 'Preview and customize Smooth Float, Spring Bounce, Neon Pulse, Orbital Spin, Organic Morph, and Alert Shake keyframe animations with live duration, easing, and iteration controls.',
+    component: Day18Tool,
+    codeSnippet: `@keyframes ddl_float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+.animated-element {
+  animation: ddl_float 2.4s ease-in-out infinite;
+}`,
   },
 ];
