@@ -17,6 +17,7 @@ import { Day15Tool } from '../projects/day-15/Day15Tool';
 import { Day16Tool } from '../projects/day-16/Day16Tool';
 import { Day17Tool } from '../projects/day-17/Day17Tool';
 import { Day18Tool } from '../projects/day-18/Day18Tool';
+import { Day19Tool } from '../projects/day-19/Day19Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -460,5 +461,25 @@ const signature = await window.crypto.subtle.sign('HMAC', cryptoKey, dataBuffer)
 .animated-element {
   animation: ddl_float 2.4s ease-in-out infinite;
 }`,
+  },
+  {
+    day: 19,
+    id: 'day-19-conway-game-of-life-cellular-automata',
+    title: "Conway's Game of Life Cellular Automata",
+    tagline: 'Toroidal 2D cellular automaton with Glider, Pulsar, and Spaceship presets',
+    category: 'Algorithm Visualizer',
+    date: 'Day 19',
+    difficulty: 'Intermediate',
+    tags: ['CellularAutomata', 'Simulation', 'Algorithms', 'Math', 'Grid'],
+    complexity: {
+      time: 'O(R * C) per generation tick',
+      space: 'O(R * C) double-buffered grid',
+    },
+    keyTakeaway: 'Turing-complete emergent behavior arises from just two local state rules (B3/S23) evaluated synchronously across a 2D toroidal grid.',
+    description: 'Interactive simulation of John Conway’s B3/S23 cellular automaton featuring click-and-drag cell painting, single-step debugging, speed control, and classic oscillator/spaceship patterns.',
+    component: Day19Tool,
+    codeSnippet: `// B3/S23 Synchronous Generation Step (Toroidal Grid)
+const neighbors = countMooreNeighbors(grid, r, c);
+const nextAlive = alive ? (neighbors === 2 || neighbors === 3) : (neighbors === 3);`,
   },
 ];
