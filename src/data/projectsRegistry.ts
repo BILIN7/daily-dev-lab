@@ -18,6 +18,7 @@ import { Day16Tool } from '../projects/day-16/Day16Tool';
 import { Day17Tool } from '../projects/day-17/Day17Tool';
 import { Day18Tool } from '../projects/day-18/Day18Tool';
 import { Day19Tool } from '../projects/day-19/Day19Tool';
+import { Day20Tool } from '../projects/day-20/Day20Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -481,5 +482,28 @@ const signature = await window.crypto.subtle.sign('HMAC', cryptoKey, dataBuffer)
     codeSnippet: `// B3/S23 Synchronous Generation Step (Toroidal Grid)
 const neighbors = countMooreNeighbors(grid, r, c);
 const nextAlive = alive ? (neighbors === 2 || neighbors === 3) : (neighbors === 3);`,
+  },
+  {
+    day: 20,
+    id: 'day-20-http-status-codes-reference-mock-studio',
+    title: 'HTTP Status Codes Reference & Mock Studio',
+    tagline: 'Searchable RFC 9110 HTTP status explorer with sample cURL requests and mock JSON bodies',
+    category: 'Web API & Parsers',
+    date: 'Day 20',
+    difficulty: 'Beginner',
+    tags: ['HTTP', 'REST', 'RFC9110', 'cURL', 'Networking', 'API'],
+    complexity: {
+      time: 'O(N) filter lookup',
+      space: 'O(N) status catalog',
+    },
+    keyTakeaway: 'Distinguishing 401 Unauthorized (unauthenticated) from 403 Forbidden (authenticated without permission) and 422 Unprocessable Content prevents ambiguous REST API contracts.',
+    description: 'Explore 1xx through 5xx HTTP status codes with RFC 9110 references, semantic usage guidelines, 1-click cURL command generation, and realistic mock JSON payloads.',
+    component: Day20Tool,
+    codeSnippet: `// Filter HTTP Statuses by Class (1xx-5xx) and Keyword
+const filtered = HTTP_STATUSES.filter((item) => {
+  const matchGroup = groupFilter === 'All' || item.group === groupFilter;
+  const matchQuery = !q || String(item.code).includes(q) || item.title.toLowerCase().includes(q);
+  return matchGroup && matchQuery;
+});`,
   },
 ];
