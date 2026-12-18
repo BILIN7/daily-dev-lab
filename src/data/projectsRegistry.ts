@@ -19,6 +19,7 @@ import { Day17Tool } from '../projects/day-17/Day17Tool';
 import { Day18Tool } from '../projects/day-18/Day18Tool';
 import { Day19Tool } from '../projects/day-19/Day19Tool';
 import { Day20Tool } from '../projects/day-20/Day20Tool';
+import { Day21Tool } from '../projects/day-21/Day21Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -505,5 +506,29 @@ const filtered = HTTP_STATUSES.filter((item) => {
   const matchQuery = !q || String(item.code).includes(q) || item.title.toLowerCase().includes(q);
   return matchGroup && matchQuery;
 });`,
+  },
+  {
+    day: 21,
+    id: 'day-21-interactive-kanban-board',
+    title: 'Interactive Kanban Board',
+    tagline: 'HTML5 drag-and-drop task board with priority tags and localStorage persistence',
+    category: 'Utility',
+    date: 'Day 21',
+    difficulty: 'Intermediate',
+    tags: ['Kanban', 'DragAndDrop', 'LocalStorage', 'Productivity', 'State'],
+    complexity: {
+      time: 'O(N) task column move',
+      space: 'O(N) persisted task list',
+    },
+    keyTakeaway: 'Pairing native HTML5 Drag-and-Drop events (onDragStart, onDragOver, onDrop) with accessible directional button controls ensures both desktop and mobile usability.',
+    description: 'Manage tasks across To Do, In Progress, and Done columns with priority tags, drag-and-drop reordering, keyboard/button fallback controls, and automatic localStorage persistence.',
+    component: Day21Tool,
+    codeSnippet: `// HTML5 Drag & Drop Column Drop Handler
+onDrop={(e) => {
+  e.preventDefault();
+  if (draggedTaskId) moveTask(draggedTaskId, col.id);
+  setDraggedTaskId(null);
+  setDragOverCol(null);
+}}`,
   },
 ];
