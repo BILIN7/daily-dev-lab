@@ -20,6 +20,7 @@ import { Day18Tool } from '../projects/day-18/Day18Tool';
 import { Day19Tool } from '../projects/day-19/Day19Tool';
 import { Day20Tool } from '../projects/day-20/Day20Tool';
 import { Day21Tool } from '../projects/day-21/Day21Tool';
+import { Day22Tool } from '../projects/day-22/Day22Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -530,5 +531,32 @@ onDrop={(e) => {
   setDraggedTaskId(null);
   setDragOverCol(null);
 }}`,
+  },
+  {
+    day: 22,
+    id: 'day-22-sudoku-solver-generator-backtracking',
+    title: 'Sudoku Solver & Generator (Backtracking)',
+    tagline: 'Visual backtracking 9x9 Sudoku generator, interactive solver, and MRV heuristic tracer',
+    category: 'Algorithm Visualizer',
+    date: 'Day 22',
+    difficulty: 'Advanced',
+    tags: ['Recursion', 'Backtracking', 'MRVHeuristic', 'Sudoku', 'Algorithms', 'Puzzles'],
+    complexity: {
+      time: 'O(9^M) worst, drastically pruned via MRV',
+      space: 'O(M) recursion stack depth (M <= 81)',
+    },
+    keyTakeaway:
+      'Choosing the most constrained empty cell first (Minimum Remaining Values heuristic) collapses the backtracking search tree by orders of magnitude compared to naive row-major scanning.',
+    description:
+      'Generate uniquely solvable 9x9 Sudoku puzzles across Easy, Medium, and Hard tiers, edit or input custom boards with real-time conflict detection, and visualize recursive branch-and-prune solving step-by-step.',
+    component: Day22Tool,
+    codeSnippet: `// MRV Backtracking Solver Loop
+const next = findNextMrvCell(grid);
+if (!next) return true;
+for (const num of next.candidates) {
+  grid[next.r][next.c] = num;
+  if (solve(grid)) return true;
+  grid[next.r][next.c] = 0; // Backtrack
+}`,
   },
 ];
