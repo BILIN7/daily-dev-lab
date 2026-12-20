@@ -21,6 +21,7 @@ import { Day19Tool } from '../projects/day-19/Day19Tool';
 import { Day20Tool } from '../projects/day-20/Day20Tool';
 import { Day21Tool } from '../projects/day-21/Day21Tool';
 import { Day22Tool } from '../projects/day-22/Day22Tool';
+import { Day23Tool } from '../projects/day-23/Day23Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -557,6 +558,36 @@ for (const num of next.candidates) {
   grid[next.r][next.c] = num;
   if (solve(grid)) return true;
   grid[next.r][next.c] = 0; // Backtrack
+}`,
+  },
+  {
+    day: 23,
+    id: 'day-23-svg-path-morphing-wave-generator',
+    title: 'SVG Path Morphing & Wave Generator',
+    tagline: 'Catmull-Rom cubic Bezier wave generator with real-time SVG path morphing and React/CSS export',
+    category: 'CSS & UI Studio',
+    date: 'Day 23',
+    difficulty: 'Intermediate',
+    tags: ['SVG', 'BezierCurves', 'CatmullRom', 'Morphing', 'Waves', 'CSS'],
+    complexity: {
+      time: 'O(L * P) per animation frame',
+      space: 'O(L * P) anchor coordinates',
+    },
+    keyTakeaway:
+      'Smooth SVG path morphing requires identical command structures and anchor counts across keyframes; converting uniform Catmull-Rom control points into cubic Beziers keeps every morph transition artifact-free.',
+    description:
+      'Design multi-layered smooth, organic, peaked, or stepped SVG wave section dividers with live anchor overlays, real-time A↔B path morphing interpolation, SMIL animation embedding, and 1-click SVG/React/CSS export.',
+    component: Day23Tool,
+    codeSnippet: `// Catmull-Rom to Cubic Bezier SVG Path Conversion
+for (let i = 0; i < points.length - 1; i++) {
+  const p0 = points[Math.max(0, i - 1)];
+  const p1 = points[i], p2 = points[i + 1];
+  const p3 = points[Math.min(points.length - 1, i + 2)];
+  const cp1x = p1.x + (p2.x - p0.x) / 6;
+  const cp1y = p1.y + (p2.y - p0.y) / 6;
+  const cp2x = p2.x - (p3.x - p1.x) / 6;
+  const cp2y = p2.y - (p3.y - p1.y) / 6;
+  d += \` C \${cp1x} \${cp1y}, \${cp2x} \${cp2y}, \${p2.x} \${p2.y}\`;
 }`,
   },
 ];
