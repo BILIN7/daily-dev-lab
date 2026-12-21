@@ -22,6 +22,7 @@ import { Day20Tool } from '../projects/day-20/Day20Tool';
 import { Day21Tool } from '../projects/day-21/Day21Tool';
 import { Day22Tool } from '../projects/day-22/Day22Tool';
 import { Day23Tool } from '../projects/day-23/Day23Tool';
+import { Day24Tool } from '../projects/day-24/Day24Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -588,6 +589,39 @@ for (let i = 0; i < points.length - 1; i++) {
   const cp2x = p2.x - (p3.x - p1.x) / 6;
   const cp2y = p2.y - (p3.y - p1.y) / 6;
   d += \` C \${cp1x} \${cp1y}, \${cp2x} \${cp2y}, \${p2.x} \${p2.y}\`;
+}`,
+  },
+  {
+    day: 24,
+    id: 'day-24-qr-code-generator-styling-studio',
+    title: 'QR Code Generator & Styling Studio',
+    tagline: 'Pure TypeScript ISO/IEC 18004 QR encoder with Reed-Solomon ECC, SVG styling, and logo embedding',
+    category: 'Utility',
+    date: 'Day 24',
+    difficulty: 'Intermediate',
+    tags: ['QRCode', 'ReedSolomon', 'GF256', 'SVG', 'Canvas', 'Encoding'],
+    complexity: {
+      time: 'O(N^2) matrix masking & penalty scoring',
+      space: 'O(N^2) module grid',
+    },
+    keyTakeaway:
+      'QR codes survive center logo occlusion thanks to Reed-Solomon error correction over GF(256) and interleaved codewords; choosing the lowest-penalty mask prevents scanner-confusing finder-like patterns.',
+    description:
+      'Generate custom QR codes for URLs, Wi-Fi networks, vCard contacts, and emails using a zero-dependency ISO/IEC 18004 encoder with module shape geometry, gradient colors, center logo embedding, anatomy inspection, and 1024px PNG/SVG export.',
+    component: Day24Tool,
+    codeSnippet: `// GF(256) Reed-Solomon Error Correction Remainder
+function rsComputeEcc(data: number[], ecCount: number): number[] {
+  const gen = rsGeneratorPoly(ecCount);
+  const buf = [...data, ...new Array(ecCount).fill(0)];
+  for (let i = 0; i < data.length; i++) {
+    const factor = buf[i];
+    if (factor !== 0) {
+      for (let j = 0; j < gen.length; j++) {
+        buf[i + j] ^= gfMul(gen[j], factor);
+      }
+    }
+  }
+  return buf.slice(data.length);
 }`,
   },
 ];
