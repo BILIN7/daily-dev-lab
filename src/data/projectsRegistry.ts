@@ -23,6 +23,7 @@ import { Day21Tool } from '../projects/day-21/Day21Tool';
 import { Day22Tool } from '../projects/day-22/Day22Tool';
 import { Day23Tool } from '../projects/day-23/Day23Tool';
 import { Day24Tool } from '../projects/day-24/Day24Tool';
+import { Day25Tool } from '../projects/day-25/Day25Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -623,5 +624,36 @@ function rsComputeEcc(data: number[], ecCount: number): number[] {
   }
   return buf.slice(data.length);
 }`,
+  },
+  {
+    day: 25,
+    id: 'day-25-websockets-realtime-echo-client',
+    title: 'WebSockets Realtime Echo Client',
+    tagline: 'Live wss:// & loopback WebSocket debugger with RTT ping sparkline and frame log inspector',
+    category: 'Web API & Parsers',
+    date: 'Day 25',
+    difficulty: 'Intermediate',
+    tags: ['WebSockets', 'Realtime', 'Networking', 'Latency', 'Ping', 'RFC6455'],
+    complexity: {
+      time: 'O(1) per WebSocket frame event',
+      space: 'O(M) bounded frame log (last 200)',
+    },
+    keyTakeaway:
+      'Because browser WebSocket APIs do not expose low-level RFC 6455 PING/PONG control frames, application-level correlated echo probes with performance.now() timestamps provide sub-millisecond RTT and jitter telemetry.',
+    description:
+      'Connect to public wss:// echo servers or a built-in local loopback simulator, compose validated JSON/text payloads, run manual or 2s auto-ping RTT probes with an SVG latency sparkline, and filter or export TX/RX/SYS frames.',
+    component: Day25Tool,
+    codeSnippet: `// Correlated Application-Level WebSocket RTT Ping Probe
+const pingKey = \`__DDL_PING__:\${probeId}\`;
+pendingPings.set(pingKey, performance.now());
+socket.send(\`\${pingKey}:\${new Date().toISOString()}\`);
+
+socket.onmessage = ({ data }) => {
+  const start = pendingPings.get(extractKey(data));
+  if (start !== undefined) {
+    const rttMs = +(performance.now() - start).toFixed(1);
+    recordLatencySample(rttMs);
+  }
+};`,
   },
 ];
