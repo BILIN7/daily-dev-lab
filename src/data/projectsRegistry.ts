@@ -24,6 +24,7 @@ import { Day22Tool } from '../projects/day-22/Day22Tool';
 import { Day23Tool } from '../projects/day-23/Day23Tool';
 import { Day24Tool } from '../projects/day-24/Day24Tool';
 import { Day25Tool } from '../projects/day-25/Day25Tool';
+import { Day26Tool } from '../projects/day-26/Day26Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -655,5 +656,28 @@ socket.onmessage = ({ data }) => {
     recordLatencySample(rttMs);
   }
 };`,
+  },
+  {
+    day: 26,
+    id: 'day-26-semantic-diff-json-patch-studio',
+    title: 'Semantic Diff & JSON Patch Studio',
+    tagline: 'LCS line/inline token diff viewer and recursive structural JSON diff with RFC 6902 patch export',
+    category: 'Utility',
+    date: 'Day 26',
+    difficulty: 'Intermediate',
+    tags: ['Diff', 'LCS', 'JSONPatch', 'RFC6902', 'Algorithms', 'DevTools'],
+    complexity: {
+      time: 'O(M * N) LCS line diff, O(K) JSON tree walk',
+      space: 'O(M * N) DP table',
+    },
+    keyTakeaway:
+      'Longest Common Subsequence (LCS) dynamic programming aligns unchanged lines before pairing contiguous removals and additions for inline token-level diffing, while RFC 6902 JSON Patch encodes structural mutations using escaped JSON Pointers (~0, ~1).',
+    description:
+      'Compare text/code in split or unified view with inline token highlights, or perform recursive structural JSON diffing with key-sorting, path inspection, and 1-click RFC 6902 JSON Patch / .diff export.',
+    component: Day26Tool,
+    codeSnippet: `// RFC 6902 JSON Pointer Escaping & Recursive Diff
+function escapePointer(segment: string): string {
+  return segment.replace(/~/g, '~0').replace(/\\//g, '~1');
+}`,
   },
 ];
