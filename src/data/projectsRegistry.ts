@@ -25,6 +25,7 @@ import { Day23Tool } from '../projects/day-23/Day23Tool';
 import { Day24Tool } from '../projects/day-24/Day24Tool';
 import { Day25Tool } from '../projects/day-25/Day25Tool';
 import { Day26Tool } from '../projects/day-26/Day26Tool';
+import { Day27Tool } from '../projects/day-27/Day27Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -679,5 +680,28 @@ socket.onmessage = ({ data }) => {
 function escapePointer(segment: string): string {
   return segment.replace(/~/g, '~0').replace(/\\//g, '~1');
 }`,
+  },
+  {
+    day: 27,
+    id: 'day-27-css-grid-bento-layout-studio',
+    title: 'CSS Grid & Bento Layout Studio',
+    tagline: 'Drag-to-paint grid-template-areas designer with live responsive preview and CSS/Tailwind export',
+    category: 'CSS & UI Studio',
+    date: 'Day 27',
+    difficulty: 'Intermediate',
+    tags: ['CSSGrid', 'Bento', 'Layout', 'Tailwind', 'DesignTokens', 'UI'],
+    complexity: {
+      time: 'O(R * C) area matrix compilation',
+      space: 'O(R * C) grid slot lookup',
+    },
+    keyTakeaway:
+      'CSS grid-template-areas requires every named region to form a contiguous, non-overlapping rectangle; enforcing rectangular bounds during drag-painting guarantees valid template matrices on every edit.',
+    description:
+      'Design complex SaaS dashboards, Bento grids, and Holy Grail layouts by dragging cells to paint named grid areas, customizing fr/px/minmax track sizes, previewing across desktop/tablet/mobile viewports, and exporting clean CSS+HTML or Tailwind markup.',
+    component: Day27Tool,
+    codeSnippet: `// Compile non-overlapping rectangular areas into grid-template-areas
+const matrix = rows.map((_, r) =>
+  '"' + cols.map((__, c) => cellToArea.get(\`\${r},\${c}\`)?.name ?? '.').join(' ') + '"'
+);`,
   },
 ];
