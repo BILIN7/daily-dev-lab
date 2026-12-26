@@ -26,6 +26,7 @@ import { Day24Tool } from '../projects/day-24/Day24Tool';
 import { Day25Tool } from '../projects/day-25/Day25Tool';
 import { Day26Tool } from '../projects/day-26/Day26Tool';
 import { Day27Tool } from '../projects/day-27/Day27Tool';
+import { Day28Tool } from '../projects/day-28/Day28Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -703,5 +704,29 @@ function escapePointer(segment: string): string {
 const matrix = rows.map((_, r) =>
   '"' + cols.map((__, c) => cellToArea.get(\`\${r},\${c}\`)?.name ?? '.').join(' ') + '"'
 );`,
+  },
+  {
+    day: 28,
+    id: 'day-28-csp-builder-security-header-auditor',
+    title: 'CSP Builder & Security Header Auditor',
+    tagline: 'Interactive Content-Security-Policy directive builder, header parser, and XSS posture auditor',
+    category: 'Security & Auth',
+    date: 'Day 28',
+    difficulty: 'Intermediate',
+    tags: ['CSP', 'Security', 'XSS', 'Headers', 'Clickjacking', 'AppSec'],
+    complexity: {
+      time: 'O(D + T) directive & token scan',
+      space: 'O(D + T) policy map',
+    },
+    keyTakeaway:
+      "Pairing default-src 'none' with object-src 'none', frame-ancestors, and base-uri while avoiding 'unsafe-inline' and 'unsafe-eval' in script-src eliminates the primary XSS and clickjacking bypass vectors.",
+    description:
+      'Build or paste-to-parse Content-Security-Policy headers, toggle source tokens or custom origins/nonces, audit security posture with a 0–100 score, and export for HTTP headers, <meta>, Nginx, Express Helmet, or Cloudflare _headers.',
+    component: Day28Tool,
+    codeSnippet: `// Serialize active CSP directives into a valid header string
+const csp = DIRECTIVE_CATALOG
+  .filter((d) => policy[d.key] !== undefined)
+  .map((d) => (d.valueless ? d.key : \`\${d.key} \${policy[d.key]!.join(' ')}\`))
+  .join('; ');`,
   },
 ];
