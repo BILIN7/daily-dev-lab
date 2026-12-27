@@ -27,6 +27,7 @@ import { Day25Tool } from '../projects/day-25/Day25Tool';
 import { Day26Tool } from '../projects/day-26/Day26Tool';
 import { Day27Tool } from '../projects/day-27/Day27Tool';
 import { Day28Tool } from '../projects/day-28/Day28Tool';
+import { Day29Tool } from '../projects/day-29/Day29Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -728,5 +729,30 @@ const csp = DIRECTIVE_CATALOG
   .filter((d) => policy[d.key] !== undefined)
   .map((d) => (d.valueless ? d.key : \`\${d.key} \${policy[d.key]!.join(' ')}\`))
   .join('; ');`,
+  },
+  {
+    day: 29,
+    id: 'day-29-rate-limiter-token-bucket-simulator',
+    title: 'Rate Limiter & Token Bucket Simulator',
+    tagline: 'Interactive Token Bucket, Leaky Bucket, Fixed Window, and Sliding Window Log traffic simulator',
+    category: 'Algorithm Visualizer',
+    date: 'Day 29',
+    difficulty: 'Intermediate',
+    tags: ['RateLimiting', 'TokenBucket', 'Algorithms', 'DistributedSystems', 'Redis'],
+    complexity: {
+      time: 'O(1) Bucket/Fixed, O(N) Sliding Log',
+      space: 'O(1) Bucket/Fixed, O(N) Sliding Log',
+    },
+    keyTakeaway:
+      'Token Bucket allows controlled traffic bursts up to capacity C while enforcing an average rate R, whereas Leaky Bucket smooths outflow at a strict constant rate and Sliding Window Log eliminates Fixed Window boundary spikes.',
+    description:
+      'Simulate and compare four classic API rate-limiting algorithms in real time with configurable burst capacity, refill/drain rates, manual or DDoS-style auto traffic injection, HTTP 200/429 telemetry, and TypeScript or Redis Lua code export.',
+    component: Day29Tool,
+    codeSnippet: `// Token Bucket allow() check with continuous elapsed-time refill
+const elapsed = (now - this.lastRefill) / 1000;
+this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.refillPerSec);
+this.lastRefill = now;
+if (this.tokens < 1) return false;
+this.tokens -= 1;`,
   },
 ];
