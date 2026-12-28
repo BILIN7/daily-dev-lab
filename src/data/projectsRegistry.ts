@@ -28,6 +28,7 @@ import { Day26Tool } from '../projects/day-26/Day26Tool';
 import { Day27Tool } from '../projects/day-27/Day27Tool';
 import { Day28Tool } from '../projects/day-28/Day28Tool';
 import { Day29Tool } from '../projects/day-29/Day29Tool';
+import { Day30Tool } from '../projects/day-30/Day30Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -754,5 +755,32 @@ this.tokens = Math.min(this.capacity, this.tokens + elapsed * this.refillPerSec)
 this.lastRefill = now;
 if (this.tokens < 1) return false;
 this.tokens -= 1;`,
+  },
+  {
+    day: 30,
+    id: 'day-30-lru-lfu-cache-eviction-visualizer',
+    title: 'LRU & LFU Cache Eviction Visualizer',
+    tagline: 'Interactive HashMap + Doubly Linked List / Frequency-Bucket cache simulator comparing LRU, LFU, and FIFO',
+    category: 'Algorithm Visualizer',
+    date: 'Day 30',
+    difficulty: 'Intermediate',
+    tags: ['Cache', 'LRU', 'LFU', 'FIFO', 'DoublyLinkedList', 'HashMap', 'Systems'],
+    complexity: {
+      time: 'O(1) get / put',
+      space: 'O(C) capacity slots',
+    },
+    keyTakeaway:
+      'Pairing an O(1) HashMap with a Doubly Linked List (LRU) or Frequency-Bucketed Linked Sets (LFU) delivers constant-time lookups and evictions, while workload shape determines whether recency or frequency wins.',
+    description:
+      'Explore how LRU, LFU, and FIFO cache eviction policies manage memory slots in real time with live HashMap indexes, Doubly Linked List / minFreq bucket diagrams, Zipfian vs Working-Set-Shift trace playback, shadow hit-rate benchmarks, and O(1) TypeScript code export.',
+    component: Day30Tool,
+    codeSnippet: `// O(1) LRU Cache get() promotion via Map insertion order
+get(key: K): V | undefined {
+  if (!this.map.has(key)) return undefined;
+  const val = this.map.get(key)!;
+  this.map.delete(key);
+  this.map.set(key, val); // Move to MRU tail
+  return val;
+}`,
   },
 ];
