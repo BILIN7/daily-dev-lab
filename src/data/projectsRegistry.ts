@@ -29,6 +29,7 @@ import { Day27Tool } from '../projects/day-27/Day27Tool';
 import { Day28Tool } from '../projects/day-28/Day28Tool';
 import { Day29Tool } from '../projects/day-29/Day29Tool';
 import { Day30Tool } from '../projects/day-30/Day30Tool';
+import { Day31Tool } from '../projects/day-31/Day31Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -782,5 +783,27 @@ get(key: K): V | undefined {
   this.map.set(key, val); // Move to MRU tail
   return val;
 }`,
+  },
+  {
+    day: 31,
+    id: 'day-31-jsonpath-query-payload-explorer',
+    title: 'JSONPath Query & Payload Explorer',
+    tagline: 'Interactive RFC 9535 JSONPath evaluator with AST pipeline tracing, filter predicates, and clickable JSON tree',
+    category: 'Web API & Parsers',
+    date: 'Day 31',
+    difficulty: 'Intermediate',
+    tags: ['JSONPath', 'RFC9535', 'JSON', 'AST', 'Parser', 'DevTools'],
+    complexity: {
+      time: 'O(N * S) tree nodes by AST stages',
+      space: 'O(N + M) AST & matched node paths',
+    },
+    keyTakeaway:
+      'Separating JSONPath parsing into a typed AST stage pipeline lets you trace how each selector (child, recursive descent, slice, union, or filter predicate) transforms the working node set and emits RFC 9535 normalized paths.',
+    description:
+      'Evaluate JSONPath expressions in real time against nested API payloads with an interactive AST stage pipeline, clickable JSON tree path generator, recursive descent (..), array slices, negative indices, regex filters (=~), and normalized path export.',
+    component: Day31Tool,
+    codeSnippet: `// Evaluate JSONPath AST stages with RFC 9535 normalized paths
+const result = evaluateJsonPath(payload, "$.store.book[?(@.price < 13 && @.inStock)].title");
+// result.stages -> [{ raw: '$', outputCount: 1 }, ..., { raw: '.title', outputCount: 2 }]`,
   },
 ];
