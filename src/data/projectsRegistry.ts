@@ -30,6 +30,7 @@ import { Day28Tool } from '../projects/day-28/Day28Tool';
 import { Day29Tool } from '../projects/day-29/Day29Tool';
 import { Day30Tool } from '../projects/day-30/Day30Tool';
 import { Day31Tool } from '../projects/day-31/Day31Tool';
+import { Day32Tool } from '../projects/day-32/Day32Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -805,5 +806,30 @@ get(key: K): V | undefined {
     codeSnippet: `// Evaluate JSONPath AST stages with RFC 9535 normalized paths
 const result = evaluateJsonPath(payload, "$.store.book[?(@.price < 13 && @.inStock)].title");
 // result.stages -> [{ raw: '$', outputCount: 1 }, ..., { raw: '.title', outputCount: 2 }]`,
+  },
+  {
+    day: 32,
+    id: 'day-32-trie-autocomplete-prefix-tree-visualizer',
+    title: 'Trie & Autocomplete Prefix Tree Visualizer',
+    tagline: 'Interactive SVG prefix tree with weighted autocomplete ranking, branch compression metrics, and live path highlighting',
+    category: 'Algorithm Visualizer',
+    date: 'Day 32',
+    difficulty: 'Intermediate',
+    tags: ['Trie', 'PrefixTree', 'Autocomplete', 'DataStructures', 'DFS', 'Algorithms'],
+    complexity: {
+      time: 'O(L) lookup, O(K) subtree DFS',
+      space: 'O(N) shared prefix nodes',
+    },
+    keyTakeaway:
+      'Tries share common prefixes across all stored strings, achieving O(L) prefix lookup independent of dictionary size while ranking completions by frequency weight.',
+    description:
+      'Build and inspect a live Prefix Tree (Trie) across React Hooks, Git CLI, TypeScript Utility Types, and HTTP Status presets. Type prefixes to highlight traversal paths and rank weighted autocomplete suggestions, add or remove words, and inspect prefix compression.',
+    component: Day32Tool,
+    codeSnippet: `// O(L) Prefix lookup + DFS autocomplete collection
+let node = this.root;
+for (const ch of prefix) {
+  node = node.children.get(ch);
+  if (!node) return [];
+}`,
   },
 ];
