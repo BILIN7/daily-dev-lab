@@ -809,27 +809,25 @@ const result = evaluateJsonPath(payload, "$.store.book[?(@.price < 13 && @.inSto
   },
   {
     day: 32,
-    id: 'day-32-trie-autocomplete-prefix-tree-visualizer',
-    title: 'Trie & Autocomplete Prefix Tree Visualizer',
-    tagline: 'Interactive SVG prefix tree with weighted autocomplete ranking, branch compression metrics, and live path highlighting',
-    category: 'Algorithm Visualizer',
+    id: 'day-32-cidr-ipv4-subnet-calculator',
+    title: 'CIDR & IPv4 Subnet Calculator',
+    tagline: 'Interactive 32-bit IPv4 CIDR analyzer, binary bitmask visualizer, VLSM subnet splitter, and containment checker',
+    category: 'Utility',
     date: 'Day 32',
     difficulty: 'Intermediate',
-    tags: ['Trie', 'PrefixTree', 'Autocomplete', 'DataStructures', 'DFS', 'Algorithms'],
+    tags: ['CIDR', 'IPv4', 'Networking', 'Bitwise', 'Subnetting', 'VLSM', 'DevOps'],
     complexity: {
-      time: 'O(L) lookup, O(K) subtree DFS',
-      space: 'O(N) shared prefix nodes',
+      time: 'O(1) bitwise mask, O(K) subnet split',
+      space: 'O(K) generated subnet blocks',
     },
     keyTakeaway:
-      'Tries share common prefixes across all stored strings, achieving O(L) prefix lookup independent of dictionary size while ranking completions by frequency weight.',
+      'Unsigned 32-bit bitwise operations (>>> 0) derive network, wildcard, and broadcast boundaries in O(1), while recursive binary halving enables conflict-free VLSM subnet allocation.',
     description:
-      'Build and inspect a live Prefix Tree (Trie) across React Hooks, Git CLI, TypeScript Utility Types, and HTTP Status presets. Type prefixes to highlight traversal paths and rank weighted autocomplete suggestions, add or remove words, and inspect prefix compression.',
+      'Analyze any IPv4 CIDR or dotted netmask in real time with an interactive 32-bit binary bit-toggle matrix, RFC 1918/3021/6598 scope detection, equal and VLSM subnet splitting, IP/CIDR containment testing, and Terraform/Nginx/Cisco ACL export.',
     component: Day32Tool,
-    codeSnippet: `// O(L) Prefix lookup + DFS autocomplete collection
-let node = this.root;
-for (const ch of prefix) {
-  node = node.children.get(ch);
-  if (!node) return [];
-}`,
+    codeSnippet: `// Unsigned 32-bit CIDR Network & Broadcast Calculation
+const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+const network = (ipInt & mask) >>> 0;
+const broadcast = (network | (~mask >>> 0)) >>> 0;`,
   },
 ];
