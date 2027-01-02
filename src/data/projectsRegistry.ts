@@ -31,6 +31,7 @@ import { Day29Tool } from '../projects/day-29/Day29Tool';
 import { Day30Tool } from '../projects/day-30/Day30Tool';
 import { Day31Tool } from '../projects/day-31/Day31Tool';
 import { Day32Tool } from '../projects/day-32/Day32Tool';
+import { Day33Tool } from '../projects/day-33/Day33Tool';
 
 export const PROJECTS_REGISTRY: ProjectDay[] = [
   {
@@ -829,5 +830,32 @@ const result = evaluateJsonPath(payload, "$.store.book[?(@.price < 13 && @.inSto
 const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
 const network = (ipInt & mask) >>> 0;
 const broadcast = (network | (~mask >>> 0)) >>> 0;`,
+  },
+  {
+    day: 33,
+    id: 'day-33-trie-autocomplete-engine',
+    title: 'Trie & Autocomplete Engine',
+    tagline: 'Interactive Prefix Tree visualizer with frequency-ranked autocomplete, Levenshtein fuzzy fallback, and Radix compression telemetry',
+    category: 'Data Structure',
+    date: 'Day 33',
+    difficulty: 'Intermediate',
+    tags: ['Trie', 'PrefixTree', 'Autocomplete', 'RadixTree', 'Levenshtein', 'DataStructures'],
+    complexity: {
+      time: 'O(P + K) prefix lookup & collect',
+      space: 'O(N * A) character nodes',
+    },
+    keyTakeaway:
+      'Tries decouple lookup latency from dictionary size by walking O(P) prefix edges instead of scanning N strings, while Radix compression collapses single-child chains to cut pointer overhead.',
+    description:
+      'Explore how a Prefix Tree (Trie) indexes strings character-by-character with a live interactive SVG graph, real-time prefix path highlighting, frequency-ranked autocomplete, edit-distance fuzzy fallback, Radix Tree compression analysis, and TypeScript class export.',
+    component: Day33Tool,
+    codeSnippet: `// O(P) Prefix Walk & Ranked Subtree Collection
+let curr = this.root;
+for (const ch of prefix) {
+  const next = curr.children.get(ch);
+  if (!next) return [];
+  curr = next;
+}
+// DFS subtree from curr -> sort by frequency descending`,
   },
 ];
